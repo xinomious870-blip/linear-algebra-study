@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Linear Study">
+<title>Linear Study — Semester Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9baac0;--line:#283951;--accent:#82aaff;--green:#58d6a0;--amber:#f3c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#243b62 0,transparent 40%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 16px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--accent);font-weight:800}.top h1{font-size:28px;margin:5px 0 0;letter-spacing:-.8px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#1b3152,#17243a 65%,#1b3049);border:1px solid #304665;border-radius:24px;padding:20px;margin:8px 0 18px;box-shadow:0 16px 40px #0003}.herohead{display:flex;justify-content:space-between;align-items:start;gap:12px}.hero h2{font-size:17px;margin:0 0 5px}.sub{color:#b6c4d8;font-size:13px}.percent{font-size:35px;font-weight:800;letter-spacing:-1.5px;color:#fff}.bar{height:9px;background:#344967;border-radius:99px;overflow:hidden;margin:14px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#76a6ff,#5ce0b0);border-radius:99px;transition:width .25s}.stats{display:flex;gap:20px;color:#c3d0e2;font-size:12px}.stats b{color:white;font-size:14px;display:block;margin-bottom:2px}
+.tools{display:flex;gap:9px;margin:0 0 18px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:13px;font-size:14px;outline:none}.filter{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:0 11px;font-size:13px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:17px;margin:10px 0;overflow:hidden}.chapter summary{list-style:none;cursor:pointer;padding:15px;display:flex;align-items:center;gap:12px}.chapter summary::-webkit-details-marker{display:none}.num{width:34px;height:34px;border-radius:11px;background:#243753;color:#bcd1f5;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.chinfo{flex:1;min-width:0}.chname{font-weight:700;font-size:14px}.chmeta{font-size:11px;color:var(--muted);margin-top:4px}.chprogress{font-size:12px;color:var(--muted);white-space:nowrap}.mini{height:4px;background:#293950;margin:0 15px 12px;border-radius:99px;overflow:hidden}.mini span{display:block;height:100%;background:var(--green);width:0}.topics{border-top:1px solid var(--line);padding:5px 14px 12px}.topic{display:flex;align-items:center;gap:11px;padding:11px 1px;border-bottom:1px solid #233249}.topic:last-child{border:0}.topic input{appearance:none;width:21px;height:21px;border:1.5px solid #61738c;border-radius:7px;flex:none;margin:0;display:grid;place-items:center}.topic input:checked{background:var(--green);border-color:var(--green)}.topic input:checked:after{content:"✓";font-weight:900;color:#092117;font-size:14px}.topic label{font-size:13px;line-height:1.35;flex:1}.topic.done label{color:#8293aa;text-decoration:line-through}.rev{font-size:10px;border:1px solid #66512c;color:var(--amber);border-radius:999px;background:#3a2e1a;padding:5px 7px;white-space:nowrap}
+footer{color:var(--muted);font-size:11px;text-align:center;line-height:1.6;padding:20px 10px}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:600px){body{padding-left:24px;padding-right:24px}.top h1{font-size:32px}.chapter summary{padding:17px}.topic{padding:12px 2px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">BAHRIA · BS COMPUTER SCIENCE</div><h1>Linear Study</h1></div><div class="pill">GSC121 · 3 CH</div></header>
+<section class="hero">
+ <div class="herohead"><div><h2>Your semester, one topic at a time.</h2><div class="sub">Linear Algebra study tracker</div></div><div class="percent" id="percent">0%</div></div>
+ <div class="bar"><div class="fill" id="overall"></div></div>
+ <div class="stats"><div><b id="completed">0</b>completed</div><div><b id="remaining">0</b>remaining</div><div><b id="chapters">0/11</b>chapters done</div></div>
+</section>
+<div class="tools"><input class="search" id="search" placeholder="Search topics…" aria-label="Search topics"><select class="filter" id="filter" aria-label="Filter topics"><option value="all">All topics</option><option value="todo">To do</option><option value="done">Completed</option><option value="revision">Needs revision</option></select></div>
+<div class="sectionhead"><h2>Your syllabus</h2><span class="muted">Tap a chapter to expand</span></div>
+<div id="list"></div>
+<footer>Progress is saved on this device in your browser.<br>Based on the Linear Algebra (GSC121) syllabus you provided.</footer>
+</main>
+<script>
+const chapters=[
+["Matrices",["Introduction to matrices","Types of matrices","Matrix addition and subtraction","Scalar multiplication","Matrix multiplication","Transpose of a matrix","Algebra of matrices","Inverse of a matrix"]],
+["Determinants",["Introduction to determinants","Calculating 2×2 determinants","Calculating 3×3 determinants","Properties of determinants","Cofactor and minor","Expansion of determinants"]],
+["Rank of Matrices",["Row echelon form (REF)","Reduced row echelon form (RREF)","Finding the rank of a matrix","Elementary row operations","Gaussian elimination"]],
+["Systems of Linear Equations",["Writing systems in matrix form","Solving equations using Gaussian elimination","Gauss-Jordan elimination","Consistent and inconsistent systems","Unique, infinite and no solutions","Homogeneous and non-homogeneous systems"]],
+["Vector Spaces",["Introduction to vectors","Vector addition and scalar multiplication","Vector spaces","Subspaces","Vector equations","Span of vectors"]],
+["Linear Dependence & Independence",["Linear combinations","Linear dependence","Linear independence","Testing vectors for dependence","Basis of a vector space","Dimension of a vector space"]],
+["Linear Transformations",["Introduction to linear transformations","Properties of linear transformations","Kernel and null space","Range and image","Matrix representation of transformations","Algebra of linear transformations"]],
+["Eigenvalues & Eigenvectors",["Introduction to eigenvalues","Introduction to eigenvectors","Characteristic equations","Finding eigenvalues","Finding eigenvectors","Diagonalization of matrices"]],
+["Inner Product Spaces",["Inner products","Dot product","Norm and length of vectors","Orthogonality","Orthogonal vectors","Orthogonal transformations"]],
+["Quadratic Forms",["Introduction to quadratic forms","Representing quadratic forms using matrices","Properties of quadratic forms"]],
+["Applications",["Applications of linear systems","Applications of matrices in Computer Science","Solving engineering and computing problems using linear systems"]]
+];
+const initial=["Introduction to matrices","Types of matrices","Matrix addition and subtraction","Scalar multiplication"];
+let state={};try{state=JSON.parse(localStorage.getItem("linear-study-state")||"{}")}catch(e){}
+initial.forEach(t=>{if(!(t in state))state[t]="done"});
+const save=()=>{try{localStorage.setItem("linear-study-state",JSON.stringify(state))}catch(e){}};
+const all=chapters.flatMap(c=>c[1]);const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;
+ const done=all.filter(t=>state[t]==="done").length,rev=all.filter(t=>state[t]==="revision").length;
+ document.getElementById("percent").textContent=Math.round(done/all.length*100)+"%";
+ document.getElementById("overall").style.width=(done/all.length*100)+"%";
+ document.getElementById("completed").textContent=done;document.getElementById("remaining").textContent=all.length-done;
+ document.getElementById("chapters").textContent=chapters.filter(c=>c[1].every(t=>state[t]==="done")).length+"/11";
+ const host=document.getElementById("list");host.innerHTML="";
+ let shown=0;
+ chapters.forEach((c,i)=>{
+  const topics=c[1].filter(t=>(!q||t.toLowerCase().includes(q)||c[0].toLowerCase().includes(q))&&(f==="all"||(f==="todo"&&!state[t])||(f==="done"&&state[t]==="done")||(f==="revision"&&state[t]==="revision")));
+  if(!topics.length)return;shown+=topics.length;
+  const n=c[1].filter(t=>state[t]==="done").length;
+  const d=document.createElement("details");d.className="chapter";d.open=!!q;
+  d.innerHTML=`<summary><div class="num">${String(i+1).padStart(2,"0")}</div><div class="chinfo"><div class="chname">${esc(c[0])}</div><div class="chmeta">${n} of ${c[1].length} completed</div></div><div class="chprogress">${Math.round(n/c[1].length*100)}%</div></summary><div class="mini"><span style="width:${n/c[1].length*100}%"></span></div><div class="topics">${topics.map(t=>`<div class="topic ${state[t]==="done"?"done":""}"><input type="checkbox" aria-label="Mark ${esc(t)} complete" data-topic="${esc(t)}" ${state[t]==="done"?"checked":""}><label>${esc(t)}</label><button class="rev" data-rev="${esc(t)}">${state[t]==="revision"?"Needs revision":"☆ Revise"}</button></div>`).join("")}</div>`;
+  host.appendChild(d);
+ });
+ if(!shown)host.innerHTML='<div class="empty">No matching topics. Try another search or filter.</div>';
+ host.querySelectorAll("[data-topic]").forEach(el=>el.addEventListener("change",()=>{state[el.dataset.topic]=el.checked?"done":"";save();render()}));
+ host.querySelectorAll("[data-rev]").forEach(el=>el.addEventListener("click",()=>{const t=el.dataset.rev;state[t]=state[t]==="revision"?"": "revision";save();render()}));
+}
+document.getElementById("search").addEventListener("input",render);document.getElementById("filter").addEventListener("change",render);render();
+</script></body></html>
